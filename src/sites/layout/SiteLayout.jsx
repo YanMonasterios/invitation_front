@@ -1,0 +1,23 @@
+import { Box, Toolbar } from "@mui/material";
+import { NavBar, SideBar } from "../components";
+import { Outlet } from "react-router-dom";  // IMPORTANTE
+
+const drawerWidth = 240;
+
+export const SiteLayout = () => {
+  return (
+    <Box sx={{ display: 'flex' }}>
+      <NavBar drawerWidth={drawerWidth} />
+      <SideBar draweWidth={drawerWidth} />
+
+      <Box
+        component='main'
+        sx={{ flexGrow: 1, p: 3 }}
+      >
+        <Toolbar />
+        {/* Aquí debe estar Outlet para que las rutas hijas se muestren */}
+        <Outlet />
+      </Box>
+    </Box>
+  );
+};
